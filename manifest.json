@@ -1,0 +1,19 @@
+{
+  "name": "SmartGymTracker",
+  "short_name": "GymTracker",
+  "description": "Offline Push/Pull/Legs, Full Cardio, CrossFit WOD, Calendar & Reports",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
