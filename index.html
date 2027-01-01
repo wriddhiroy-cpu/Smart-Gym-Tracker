@@ -643,6 +643,150 @@
     .cal-dot { width: 5px; height: 5px; border-radius: 9999px; background: #10b981; }
     .cal-dot.cardio { background: #fbbf24; }
     .cal-dot.crossfit { background: #a78bfa; }
+    .cal-dot.planned { background: #38bdf8; }
+
+    /* Status & Action Buttons for Calendar Cards */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .status-pill.planned { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .status-pill.progress { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .status-pill.completed { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    .card-actions {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .btn-edit-entry {
+      flex: 1;
+      min-height: 44px;
+      padding: 0.5rem 0.8rem;
+      border-radius: 0.8rem;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .btn-delete-entry {
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.8rem;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1.5px solid rgba(244, 63, 94, 0.38);
+      color: #fda4af;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .btn-danger-solid {
+      min-height: 42px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.7rem;
+      background: #f43f5e;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .btn-sky {
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.8rem;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .edit-mode-banner {
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .select-bar {
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .select-check {
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 0.55rem;
+      border: 2px solid #475569;
+      background: #0f172a;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .select-check.checked {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #0b1120;
+    }
+    .card.selected-card {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .ex-remove-btn {
+      min-height: 38px;
+      min-width: 38px;
+      padding: 0.35rem 0.55rem;
+      border-radius: 0.65rem;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.32);
+      color: #fda4af;
+      font-size: 0.88rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .picker-item {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 0.95rem;
+      border-radius: 0.85rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .picker-item:active { border-color: #34d399; }
 
     /* Reports Styling */
     .regime-bar-row { display: flex; flex-direction: column; gap: 0.25rem; }
@@ -837,7 +981,7 @@
           <svg class="icon-lg icon" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
         </div>
         <div>
-          <h1>SmartGymTracker <span style="font-size:0.78rem;color:#34d399;font-weight:800;">v3</span></h1>
+          <h1>SmartGymTracker <span style="font-size:0.78rem;color:#34d399;font-weight:800;">v4</span></h1>
           <p id="header-subtitle" class="brand-sub"><span class="offline-dot"></span>Offline · PPL, Cardio &amp; CrossFit</p>
         </div>
       </div>
@@ -915,13 +1059,18 @@
             <button type="button" data-duration="45" class="chip-btn xs dur-btn">45 min</button>
             <button type="button" data-duration="60" class="chip-btn xs dur-btn">60 min</button>
           </div>
+          <div class="grid-3" style="margin-top:0.15rem;">
+            <button type="button" data-duration="75" class="chip-btn xs dur-btn">75 min</button>
+            <button type="button" data-duration="90" class="chip-btn xs dur-btn">90 min</button>
+            <button type="button" data-duration="120" class="chip-btn xs dur-btn">120 min</button>
+          </div>
         </div>
 
-        <!-- 4. Focus Body Area / Format -->
+        <!-- 4. Focus Body Area / Format (Multi-Select) -->
         <div class="field-group">
           <div class="field-row">
             <label id="focus-section-label" class="field-label">4. Focus Body Area</label>
-            <span class="field-hint">Optional spotlight</span>
+            <span id="focus-multi-hint" class="field-hint">Multi-select · tap 1 or more</span>
           </div>
           <div id="focus-area-group" class="chip-wrap"></div>
         </div>
@@ -973,10 +1122,18 @@
           <span id="matching-pool-badge" class="match-badge">-- matches</span>
         </div>
 
+        <!-- Target Plan Date -->
+        <div class="card" style="padding:0.9rem 1rem;">
+          <div class="field-row">
+            <label for="builder-date-input" style="font-size:0.86rem;font-weight:700;color:#cbd5e1;">Plan for Date:</label>
+            <input type="date" id="builder-date-input" class="ex-input" style="width:auto;min-height:42px;padding:0.35rem 0.7rem;font-size:0.88rem;" />
+          </div>
+        </div>
+
         <!-- Generate CTA -->
         <button type="button" id="btn-generate" class="btn-primary">
           <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
-          Generate Today's Workout
+          <span id="btn-generate-label">Generate Workout Plan</span>
         </button>
 
         <!-- Custom Exercise Manager Trigger -->
@@ -995,6 +1152,15 @@
         </div>
 
         <div id="workout-active" class="section-stack-lg">
+          <!-- Editing Saved Calendar Entry Banner -->
+          <div id="editing-entry-banner" class="hidden edit-mode-banner">
+            <div>
+              <p id="editing-entry-title" style="margin:0;font-size:0.9rem;font-weight:800;color:#7dd3fc;">Editing Calendar Workout</p>
+              <p id="editing-entry-sub" style="margin:0.15rem 0 0;font-size:0.78rem;color:#bae6fd;">Log sets, edit reps/weights, or update exercises anytime.</p>
+            </div>
+            <button type="button" id="btn-back-calendar" class="btn-secondary" style="min-height:40px;font-size:0.8rem;">Calendar</button>
+          </div>
+
           <!-- Meta & Progress -->
           <div class="card">
             <div class="field-row" style="align-items:flex-start;">
@@ -1016,10 +1182,16 @@
                 <div id="progress-bar" class="progress-fill" style="width:0%;"></div>
               </div>
             </div>
-            <!-- Save Date Picker -->
-            <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid rgba(51,65,85,0.65);" class="field-row">
-              <label for="workout-date-input" style="font-size:0.82rem;font-weight:600;color:#94a3b8;">Calendar Date:</label>
-              <input type="date" id="workout-date-input" class="ex-input" style="width:auto;min-height:38px;padding:0.3rem 0.65rem;font-size:0.84rem;" />
+            <!-- Save Date Picker & Up-Front Save to Calendar -->
+            <div style="margin-top:0.9rem;padding-top:0.85rem;border-top:1px solid rgba(51,65,85,0.65);display:flex;flex-direction:column;gap:0.65rem;">
+              <div class="field-row">
+                <label for="workout-date-input" style="font-size:0.84rem;font-weight:700;color:#cbd5e1;">Calendar Date:</label>
+                <input type="date" id="workout-date-input" class="ex-input" style="width:auto;min-height:42px;padding:0.35rem 0.65rem;font-size:0.86rem;" />
+              </div>
+              <button type="button" id="btn-save-upfront" class="btn-sky" style="width:100%;">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="btn-save-upfront-label">Save Plan to Calendar Up Front</span>
+              </button>
             </div>
           </div>
 
@@ -1061,10 +1233,21 @@
           <!-- Exercise Sections -->
           <div id="workout-sections" class="section-stack-lg"></div>
 
-          <!-- Finish & Save -->
+          <!-- Add Exercise to Active/Saved Workout -->
+          <button type="button" id="btn-add-ex-to-workout" class="btn-outline-full">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Add Exercise to This Workout
+          </button>
+
+          <!-- Finish & Save / Save Changes -->
           <button type="button" id="btn-finish-workout" class="btn-primary">
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            Finish &amp; Save to Calendar
+            <span id="btn-finish-label">Finish &amp; Save to Calendar</span>
+          </button>
+
+          <!-- Optional Save as New Copy when Editing an Existing Day -->
+          <button type="button" id="btn-save-as-copy" class="hidden btn-secondary" style="width:100%;justify-content:center;min-height:48px;">
+            Save as a New Separate Calendar Entry
           </button>
         </div>
       </section>
@@ -1088,8 +1271,11 @@
             </div>
             <div class="cal-grid" id="cal-grid"></div>
             <div class="field-row" style="margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid rgba(51,65,85,0.65);">
-              <span id="cal-filter-label" style="font-size:0.8rem;color:#94a3b8;">Showing all dates</span>
-              <button type="button" id="btn-cal-clear-date" class="hidden btn-secondary" style="min-height:34px;font-size:0.76rem;">Show All Dates</button>
+              <span id="cal-filter-label" style="font-size:0.82rem;color:#94a3b8;">Tap any date to filter or plan</span>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                <button type="button" id="btn-cal-plan-date" class="hidden btn-sky" style="min-height:38px;padding:0.35rem 0.7rem;font-size:0.78rem;">+ Plan This Day</button>
+                <button type="button" id="btn-cal-clear-date" class="hidden btn-secondary" style="min-height:38px;font-size:0.78rem;">Show All</button>
+              </div>
             </div>
           </div>
 
@@ -1141,14 +1327,27 @@
 
           <div class="field-row">
             <h2 class="field-label" style="margin:0;">Saved Sessions</h2>
-            <button type="button" id="btn-clear-history-ask" class="hidden" style="font-size:0.84rem;font-weight:700;color:#fb7185;padding:0.25rem 0.4rem;">Clear All</button>
+            <button type="button" id="btn-toggle-select-mode" class="hidden btn-secondary" style="min-height:38px;padding:0.35rem 0.8rem;font-size:0.82rem;">Select Days</button>
           </div>
 
-          <div id="clear-confirm-banner" class="hidden confirm-banner">
-            <span>Delete all saved history?</span>
-            <div style="display:flex;gap:0.45rem;">
-              <button type="button" id="btn-clear-cancel" class="btn-secondary">Cancel</button>
-              <button type="button" id="btn-clear-confirm" style="min-height:40px;padding:0.45rem 0.85rem;border-radius:0.6rem;background:#f43f5e;color:#fff;font-size:0.84rem;font-weight:700;">Delete</button>
+          <!-- Multi-Select Action Bar -->
+          <div id="select-action-bar" class="hidden select-bar">
+            <div class="field-row">
+              <span id="select-count-label" style="font-size:0.88rem;font-weight:800;color:#7dd3fc;">0 selected</span>
+              <div style="display:flex;gap:0.45rem;">
+                <button type="button" id="btn-select-all-visible" class="btn-secondary" style="min-height:38px;font-size:0.78rem;">Select Visible</button>
+                <button type="button" id="btn-select-cancel" class="btn-secondary" style="min-height:38px;font-size:0.78rem;">Done</button>
+              </div>
+            </div>
+            <button type="button" id="btn-delete-selected-ask" class="btn-danger-solid" style="width:100%;">Delete Selected Workouts</button>
+          </div>
+
+          <!-- Scoped Delete Confirmation Banner (Single or Selected) -->
+          <div id="delete-confirm-banner" class="hidden confirm-banner">
+            <span id="delete-confirm-text">Delete selected workout?</span>
+            <div style="display:flex;gap:0.45rem;flex-shrink:0;">
+              <button type="button" id="btn-delete-cancel" class="btn-secondary">Cancel</button>
+              <button type="button" id="btn-delete-confirm" class="btn-danger-solid">Delete</button>
             </div>
           </div>
 
@@ -1295,6 +1494,18 @@
           <span class="field-label">Your Saved Custom Exercises</span>
           <div id="custom-ex-list" class="section-stack" style="gap:0.6rem;"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- Add Exercise to Active/Saved Workout Modal -->
+    <div id="add-ex-modal" class="hidden modal-backdrop">
+      <div class="modal-sheet section-stack">
+        <div class="field-row">
+          <h2 style="margin:0;font-size:1.1rem;font-weight:800;color:#fff;">Add Exercise to Workout</h2>
+          <button type="button" id="btn-close-add-ex-modal" class="btn-secondary">Close</button>
+        </div>
+        <input id="add-ex-search" type="text" placeholder="Search exercises (e.g., Bench, Squat, Plank)..." class="modal-input" />
+        <div id="add-ex-picker-list" class="section-stack" style="gap:0.55rem;max-height:55vh;overflow-y:auto;"></div>
       </div>
     </div>
 
@@ -1478,10 +1689,13 @@
     };
 
     const DURATION_BUDGETS = {
-      20: { gym: 3, core: 1, coreMin: 3, cardioMin: 4 },
-      30: { gym: 4, core: 2, coreMin: 5, cardioMin: 5 },
-      45: { gym: 5, core: 2, coreMin: 7, cardioMin: 8 },
-      60: { gym: 6, core: 3, coreMin: 10, cardioMin: 12 }
+      20:  { gym: 3,  core: 1, coreMin: 3,  cardioMin: 4  },
+      30:  { gym: 4,  core: 2, coreMin: 5,  cardioMin: 5  },
+      45:  { gym: 5,  core: 2, coreMin: 7,  cardioMin: 8  },
+      60:  { gym: 6,  core: 3, coreMin: 10, cardioMin: 12 },
+      75:  { gym: 7,  core: 3, coreMin: 12, cardioMin: 15 },
+      90:  { gym: 8,  core: 4, coreMin: 15, cardioMin: 18 },
+      120: { gym: 10, core: 4, coreMin: 18, cardioMin: 22 }
     };
 
     const EQUIPMENT_TIERS = {
@@ -1505,7 +1719,8 @@
       splitDay: 'Push',
       equipment: 'Full Gym',
       duration: 45,
-      focusArea: 'All Push',
+      focusAreas: [], // empty = All <Split>; array of 1+ selected focus areas
+      builderDateISO: '', // defaults to today
       exerciseType: 'Combined',
       includeCore: true,
       includeCardio: true,
@@ -1520,6 +1735,9 @@
       selectedDateISO: null, // 'YYYY-MM-DD' or null
       historyFilterSplit: 'All',
       historySortBy: 'newest',
+      selectMode: false,
+      selectedEntryIds: [],
+      pendingDeleteIds: [],
       // Report state
       reportPeriod: 'month', // 'month' | 'quarter' | 'year'
       reportOffset: 0, // 0 = current, -1 = previous, etc.
@@ -1539,6 +1757,13 @@
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
+    }
+    state.builderDateISO = toISODate(nowInit);
+
+    function getFocusSummaryLabel(splitDay, focusAreas) {
+      const allLabel = FOCUS_AREAS_BY_SPLIT[splitDay] ? FOCUS_AREAS_BY_SPLIT[splitDay][0] : `All ${splitDay}`;
+      if (!Array.isArray(focusAreas) || focusAreas.length === 0) return allLabel;
+      return focusAreas.join(' + ');
     }
 
     function safeGetJSON(key, fallback) {
@@ -1652,7 +1877,7 @@
       };
     }
 
-    function getMainCandidates(splitDay, equipment, focusArea, exerciseType) {
+    function getMainCandidates(splitDay, equipment, focusAreas, exerciseType) {
       const allowedEquip = EQUIPMENT_TIERS[equipment];
       const lib = getAllExercises();
       let allSplit = [];
@@ -1664,10 +1889,11 @@
         allSplit = lib.filter(ex => ex.category === 'Gym' && ex.splitDay === splitDay && allowedEquip.includes(ex.equipment));
       }
 
-      const isAllFocus = focusArea.startsWith('All ');
+      const activeAreas = Array.isArray(focusAreas) ? focusAreas.filter(Boolean) : [];
+      const isAllFocus = activeAreas.length === 0;
       const focusFiltered = isAllFocus
         ? allSplit
-        : allSplit.filter(ex => (ex.focusArea || '').toLowerCase() === focusArea.toLowerCase());
+        : allSplit.filter(ex => activeAreas.some(fa => fa.toLowerCase() === (ex.focusArea || '').toLowerCase()));
 
       const typeFiltered = (isFullDaySpecial(splitDay) || exerciseType === 'Combined')
         ? focusFiltered
@@ -1685,11 +1911,11 @@
       return copy;
     }
 
-    function generateWorkout() {
+    function generateWorkout(preserveEntryMeta) {
       const budget = getEffectiveBudget();
       const allowedEquip = EQUIPMENT_TIERS[state.equipment];
       const { allSplit, focusFiltered, typeFiltered } = getMainCandidates(
-        state.splitDay, state.equipment, state.focusArea, state.exerciseType
+        state.splitDay, state.equipment, state.focusAreas, state.exerciseType
       );
 
       const selectedMain = [];
@@ -1703,6 +1929,17 @@
             usedIds.add(item.id);
           }
         }
+      }
+
+      // If multiple focus areas are selected, seed at least one from each selected area first
+      if (state.focusAreas.length > 1) {
+        state.focusAreas.forEach(area => {
+          if (selectedMain.length >= budget.gymCount) return;
+          const areaPool = typeFiltered.filter(e => (e.focusArea || '').toLowerCase() === area.toLowerCase() && !usedIds.has(e.id));
+          if (areaPool.length > 0) {
+            pickFrom(areaPool, selectedMain.length + 1);
+          }
+        });
       }
 
       if (!isFullDaySpecial(state.splitDay) && state.exerciseType === 'Combined') {
@@ -1754,14 +1991,21 @@
         }
       }
 
+      const focusLabel = getFocusSummaryLabel(state.splitDay, state.focusAreas);
+      const targetDate = (preserveEntryMeta && state.currentWorkout && state.currentWorkout.dateISO)
+        ? state.currentWorkout.dateISO
+        : (state.builderDateISO || toISODate(new Date()));
+
       state.currentWorkout = {
-        id: 'wk_' + Date.now(),
-        dateISO: toISODate(new Date()),
+        id: (preserveEntryMeta && state.currentWorkout) ? state.currentWorkout.id : ('wk_' + Date.now()),
+        savedEntryId: (preserveEntryMeta && state.currentWorkout) ? (state.currentWorkout.savedEntryId || null) : null,
+        dateISO: targetDate,
         splitDay: state.splitDay,
         equipment: state.equipment,
         duration: state.duration,
-        focusArea: state.focusArea,
-        exerciseType: isFullDaySpecial(state.splitDay) ? state.focusArea : state.exerciseType,
+        focusArea: focusLabel,
+        focusAreas: [...state.focusAreas],
+        exerciseType: isFullDaySpecial(state.splitDay) ? focusLabel : state.exerciseType,
         includeCore: state.includeCore,
         includeCardio: state.splitDay !== 'Cardio' && state.includeCardio,
         gym: selectedMain,
@@ -1891,20 +2135,38 @@
       document.getElementById('focus-section-label').textContent = focusTitle;
 
       const areas = FOCUS_AREAS_BY_SPLIT[state.splitDay];
-      if (!areas.includes(state.focusArea)) state.focusArea = areas[0];
+      const validSpecific = areas.slice(1);
+      state.focusAreas = (state.focusAreas || []).filter(a => validSpecific.includes(a));
+      const allLabel = areas[0];
       const focusContainer = document.getElementById('focus-area-group');
       focusContainer.innerHTML = '';
-      areas.forEach(area => {
+      areas.forEach((area, idx) => {
+        const isAllBtn = idx === 0;
+        const isActive = isAllBtn ? state.focusAreas.length === 0 : state.focusAreas.includes(area);
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'chip-btn sm' + (state.focusArea === area ? ' active' : '');
-        b.textContent = area;
+        b.className = 'chip-btn sm' + (isActive ? ' active' : '');
+        b.textContent = isActive && !isAllBtn ? `✓ ${area}` : area;
         b.addEventListener('click', () => {
-          state.focusArea = area;
+          if (isAllBtn) {
+            state.focusAreas = [];
+          } else {
+            if (state.focusAreas.includes(area)) {
+              state.focusAreas = state.focusAreas.filter(a => a !== area);
+            } else {
+              state.focusAreas = [...state.focusAreas, area];
+            }
+          }
           renderBuilder();
         });
         focusContainer.appendChild(b);
       });
+      const multiHintEl = document.getElementById('focus-multi-hint');
+      if (multiHintEl) {
+        multiHintEl.textContent = state.focusAreas.length > 0
+          ? `${state.focusAreas.length} selected · tap to toggle`
+          : 'Multi-select · tap 1 or more';
+      }
 
       // Hide Gym Compound/Isolation selector on Full Cardio / CrossFit days
       document.getElementById('style-field-group').classList.toggle('hidden', isFullDaySpecial(state.splitDay));
@@ -1933,14 +2195,28 @@
       if (state.splitDay !== 'Cardio' && state.includeCardio) parts.push(`${budget.cardioMin}m Cardio`);
       document.getElementById('duration-summary').textContent = parts.join(' · ');
 
-      const focusLabel = state.focusArea.startsWith('All ') ? '' : ` · ${state.focusArea}`;
-      const styleLabel = isFullDaySpecial(state.splitDay) ? state.focusArea : `${state.exerciseType}${focusLabel}`;
+      const fullFocusLabel = getFocusSummaryLabel(state.splitDay, state.focusAreas);
+      const focusLabel = state.focusAreas.length === 0 ? '' : ` · ${fullFocusLabel}`;
+      const styleLabel = isFullDaySpecial(state.splitDay) ? fullFocusLabel : `${state.exerciseType}${focusLabel}`;
       document.getElementById('builder-preview-title').textContent =
         `${state.splitDay} Day · ${state.duration} min · ${state.equipment}`;
       document.getElementById('builder-preview-detail').textContent =
         `${parts.join(' + ')} (${styleLabel})`;
 
-      const { typeFiltered } = getMainCandidates(state.splitDay, state.equipment, state.focusArea, state.exerciseType);
+      const bDateEl = document.getElementById('builder-date-input');
+      if (bDateEl) {
+        if (!state.builderDateISO) state.builderDateISO = toISODate(new Date());
+        bDateEl.value = state.builderDateISO;
+      }
+      const genLbl = document.getElementById('btn-generate-label');
+      if (genLbl) {
+        const todayISO = toISODate(new Date());
+        genLbl.textContent = state.builderDateISO && state.builderDateISO !== todayISO
+          ? `Generate Plan for ${state.builderDateISO}`
+          : "Generate Today's Workout";
+      }
+
+      const { typeFiltered } = getMainCandidates(state.splitDay, state.equipment, state.focusAreas, state.exerciseType);
       document.getElementById('matching-pool-badge').textContent = `${typeFiltered.length} matches`;
       document.getElementById('custom-count-label').textContent = `Add Custom Exercise (${state.customExercises.length} saved)`;
     }
@@ -1980,6 +2256,21 @@
 
       const dateInput = document.getElementById('workout-date-input');
       dateInput.value = w.dateISO || toISODate(new Date());
+
+      const isEditingSaved = Boolean(w.savedEntryId);
+      const editBanner = document.getElementById('editing-entry-banner');
+      editBanner.classList.toggle('hidden', !isEditingSaved);
+      if (isEditingSaved) {
+        document.getElementById('editing-entry-title').textContent = `Saved on Calendar · ${w.dateISO}`;
+        document.getElementById('editing-entry-sub').textContent = 'Log sets, swap/add moves, or make retrospective edits — tap Save Changes when done.';
+      }
+      document.getElementById('btn-save-upfront-label').textContent = isEditingSaved
+        ? `Update Saved Plan (${w.dateISO})`
+        : `Save Plan to Calendar (${w.dateISO})`;
+      document.getElementById('btn-finish-label').textContent = isEditingSaved
+        ? 'Save Changes to Calendar'
+        : 'Finish & Save to Calendar';
+      document.getElementById('btn-save-as-copy').classList.toggle('hidden', !isEditingSaved);
 
       const allEx = [...w.gym, ...w.core, ...w.cardio];
       const totalSets = allEx.reduce((acc, e) => acc + (e.setsDone ? e.setsDone.length : 1), 0);
@@ -2079,12 +2370,15 @@
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
               </button>
               <div class="ex-body">
-                <div class="field-row" style="align-items:flex-start;flex-wrap:nowrap;">
+                <div class="field-row" style="align-items:flex-start;flex-wrap:nowrap;gap:0.4rem;">
                   <p class="ex-name ${ex.completed ? 'done' : ''}">${ex.name}</p>
-                  <button type="button" class="btn-secondary swap-btn" style="flex-shrink:0;" title="Swap exercise">
-                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>
-                    Swap
-                  </button>
+                  <div style="display:flex;gap:0.35rem;flex-shrink:0;">
+                    <button type="button" class="btn-secondary swap-btn" style="flex-shrink:0;min-height:38px;padding:0.35rem 0.65rem;" title="Swap exercise">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>
+                      Swap
+                    </button>
+                    <button type="button" class="ex-remove-btn" title="Remove exercise">×</button>
+                  </div>
                 </div>
                 <div class="tag-row">
                   <span class="pill ${typePillClass}">${ex.exerciseType}</span>
@@ -2136,6 +2430,12 @@
           });
 
           card.querySelector('.swap-btn').addEventListener('click', () => swapExercise(sec.key, idx));
+          card.querySelector('.ex-remove-btn').addEventListener('click', () => {
+            sec.items.splice(idx, 1);
+            saveActiveWorkout();
+            renderWorkoutView();
+            showToast(`Removed ${ex.name}`);
+          });
 
           card.querySelector('.sets-input').addEventListener('input', (e) => {
             ex.customSetsReps = e.target.value;
@@ -2214,7 +2514,8 @@
           (iso === state.selectedDateISO ? ' selected' : '');
 
         const dotsHtml = logs.slice(0, 3).map(l => {
-          const cls = l.splitDay === 'Cardio' ? 'cardio' : (l.splitDay === 'CrossFit' ? 'crossfit' : '');
+          const isPlannedOnly = (l.completedCount || 0) === 0 && (l.completedSets || 0) === 0;
+          const cls = isPlannedOnly ? 'planned' : (l.splitDay === 'Cardio' ? 'cardio' : (l.splitDay === 'CrossFit' ? 'crossfit' : ''));
           return `<span class="cal-dot ${cls}"></span>`;
         }).join('');
 
@@ -2229,37 +2530,154 @@
 
       const filterLbl = document.getElementById('cal-filter-label');
       const clearDateBtn = document.getElementById('btn-cal-clear-date');
+      const planDateBtn = document.getElementById('btn-cal-plan-date');
       if (state.selectedDateISO) {
-        filterLbl.textContent = `Filtered to ${state.selectedDateISO}`;
+        filterLbl.textContent = `Date: ${state.selectedDateISO}`;
         clearDateBtn.classList.remove('hidden');
+        planDateBtn.classList.remove('hidden');
       } else {
-        filterLbl.textContent = 'Tap any date to filter logs';
+        filterLbl.textContent = 'Tap any date to filter or plan';
         clearDateBtn.classList.add('hidden');
+        planDateBtn.classList.add('hidden');
       }
     }
 
-    function renderHistoryList() {
-      const nextSplit = getNextRecommendedSplit();
-      document.getElementById('history-next-split').textContent = `${nextSplit} Day`;
-      document.getElementById('next-day-badge').textContent = `Next: ${nextSplit}`;
+    function cloneWorkoutSections(w) {
+      return {
+        gym: (w.gym || []).map(e => ({ ...e, setsDone: Array.isArray(e.setsDone) ? [...e.setsDone] : [Boolean(e.completed)] })),
+        core: (w.core || []).map(e => ({ ...e, setsDone: Array.isArray(e.setsDone) ? [...e.setsDone] : [Boolean(e.completed)] })),
+        cardio: (w.cardio || []).map(e => ({ ...e, setsDone: Array.isArray(e.setsDone) ? [...e.setsDone] : [Boolean(e.completed)] }))
+      };
+    }
 
-      const listEl = document.getElementById('history-list');
-      const clearAskBtn = document.getElementById('btn-clear-history-ask');
-      document.getElementById('clear-confirm-banner').classList.add('hidden');
+    function upsertCurrentWorkoutToCalendar(forceNewCopy) {
+      if (!state.currentWorkout) return null;
+      const w = state.currentWorkout;
+      const allEx = [...w.gym, ...w.core, ...w.cardio];
+      const completedCount = allEx.filter(e => e.completed).length;
+      const totalSets = allEx.reduce((acc, e) => acc + (Array.isArray(e.setsDone) ? e.setsDone.length : 1), 0);
+      const completedSets = allEx.reduce((acc, e) => acc + (Array.isArray(e.setsDone) ? e.setsDone.filter(Boolean).length : (e.completed ? 1 : 0)), 0);
 
-      if (state.history.length === 0) {
-        clearAskBtn.classList.add('hidden');
-        listEl.innerHTML = `
-          <div class="history-empty">
-            <p style="margin:0;font-size:1rem;font-weight:700;color:#e2e8f0;">No workouts saved yet</p>
-            <p style="margin:0.45rem 0 0;font-size:0.86rem;color:#94a3b8;">Generate a workout, tap off your sets, and tap <strong>Finish &amp; Save to Calendar</strong> to build your calendar and reports.</p>
-          </div>
-        `;
-        return;
+      allEx.forEach(e => {
+        state.lastLogs[e.id] = {
+          setsReps: e.customSetsReps,
+          weight: e.customWeight,
+          date: Date.now()
+        };
+      });
+      safeSetJSON(KEYS.LAST_LOGS, state.lastLogs);
+
+      const chosenISO = document.getElementById('workout-date-input').value || w.dateISO || toISODate(new Date());
+      w.dateISO = chosenISO;
+      const now = new Date();
+      const dateLabel = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+
+      const status = completedSets === 0
+        ? 'planned'
+        : (allEx.length > 0 && completedCount === allEx.length ? 'completed' : 'in_progress');
+
+      const entryId = (!forceNewCopy && w.savedEntryId) ? w.savedEntryId : ('wk_' + Date.now() + '_' + Math.floor(Math.random() * 1000));
+      const record = {
+        id: entryId,
+        dateISO: chosenISO,
+        timestamp: Date.now(),
+        dateLabel,
+        splitDay: w.splitDay,
+        equipment: w.equipment,
+        duration: w.duration,
+        focusArea: w.focusArea || `All ${w.splitDay}`,
+        focusAreas: Array.isArray(w.focusAreas) ? [...w.focusAreas] : [],
+        exerciseType: w.exerciseType,
+        includeCore: Boolean(w.includeCore),
+        includeCardio: Boolean(w.includeCardio),
+        status,
+        completedCount,
+        totalCount: allEx.length,
+        completedSets,
+        totalSets,
+        exercises: allEx.map(e => ({
+          id: e.id,
+          name: e.name,
+          completed: e.completed,
+          setsReps: e.customSetsReps,
+          weight: e.customWeight
+        })),
+        sections: cloneWorkoutSections(w)
+      };
+
+      const existingIdx = state.history.findIndex(h => h.id === entryId);
+      if (existingIdx >= 0) {
+        state.history[existingIdx] = record;
+      } else {
+        state.history.unshift(record);
+      }
+      w.savedEntryId = entryId;
+      safeSetJSON(KEYS.HISTORY, state.history);
+      saveActiveWorkout();
+      return record;
+    }
+
+    function openSavedEntryInTracker(entry) {
+      if (!entry) return;
+      let sections = entry.sections;
+      // Backward compatibility for older v3 entries saved without full sections
+      if (!sections || (!Array.isArray(sections.gym) && !Array.isArray(sections.core) && !Array.isArray(sections.cardio))) {
+        const lib = getAllExercises();
+        const rebuiltGym = [];
+        const rebuiltCore = [];
+        const rebuiltCardio = [];
+        (entry.exercises || []).forEach((exSum, i) => {
+          const match = lib.find(l => l.id === exSum.id || l.name.toLowerCase() === (exSum.name || '').toLowerCase());
+          const base = match ? hydrateExerciseItem(match, null) : {
+            id: exSum.id || ('legacy_' + i + '_' + Date.now()),
+            name: exSum.name || 'Saved Exercise',
+            category: 'Gym',
+            splitDay: entry.splitDay || 'Push',
+            focusArea: entry.splitDay || 'General',
+            exerciseType: 'Compound',
+            equipment: entry.equipment || 'Full Gym',
+            defaultSetsReps: exSum.setsReps || '3 × 10 reps',
+            defaultWeight: exSum.weight || 'BW',
+            cueSetup: 'Set a stable, balanced posture with your core braced.',
+            cueMove: 'Control each rep smoothly through full range of motion.'
+          };
+          const setCount = parseSetCount(exSum.setsReps || base.customSetsReps || base.defaultSetsReps, base.category);
+          const item = {
+            ...base,
+            completed: Boolean(exSum.completed),
+            setsDone: Array(setCount).fill(Boolean(exSum.completed)),
+            customSetsReps: exSum.setsReps || base.customSetsReps || base.defaultSetsReps,
+            customWeight: exSum.weight || base.customWeight || base.defaultWeight
+          };
+          if (item.category === 'Core') rebuiltCore.push(item);
+          else if (item.category === 'Cardio' && entry.splitDay !== 'Cardio') rebuiltCardio.push(item);
+          else rebuiltGym.push(item);
+        });
+        sections = { gym: rebuiltGym, core: rebuiltCore, cardio: rebuiltCardio };
       }
 
-      clearAskBtn.classList.remove('hidden');
+      state.currentWorkout = {
+        id: entry.id,
+        savedEntryId: entry.id,
+        dateISO: entry.dateISO || toISODate(new Date()),
+        splitDay: entry.splitDay || 'Push',
+        equipment: entry.equipment || 'Full Gym',
+        duration: entry.duration || 45,
+        focusArea: entry.focusArea || `All ${entry.splitDay || 'Push'}`,
+        focusAreas: Array.isArray(entry.focusAreas) ? [...entry.focusAreas] : [],
+        exerciseType: entry.exerciseType || 'Combined',
+        includeCore: Boolean(entry.includeCore),
+        includeCardio: Boolean(entry.includeCardio),
+        gym: (sections.gym || []).map(e => ({ ...e, setsDone: Array.isArray(e.setsDone) ? [...e.setsDone] : [Boolean(e.completed)] })),
+        core: (sections.core || []).map(e => ({ ...e, setsDone: Array.isArray(e.setsDone) ? [...e.setsDone] : [Boolean(e.completed)] })),
+        cardio: (sections.cardio || []).map(e => ({ ...e, setsDone: Array.isArray(e.setsDone) ? [...e.setsDone] : [Boolean(e.completed)] }))
+      };
+      saveActiveWorkout();
+      setActiveTab('workout');
+      showToast(`Opened ${entry.splitDay} Day (${entry.dateISO}) for logging & editing`);
+    }
 
+    function getFilteredHistoryEntries() {
       let filtered = [...state.history];
       if (state.selectedDateISO) {
         filtered = filtered.filter(h => h.dateISO === state.selectedDateISO);
@@ -2274,12 +2692,99 @@
       } else {
         filtered.sort((a, b) => (b.dateISO || '').localeCompare(a.dateISO || '') || (b.timestamp || 0) - (a.timestamp || 0));
       }
+      return filtered;
+    }
+
+    function renderAddExercisePicker(searchTerm) {
+      const listEl = document.getElementById('add-ex-picker-list');
+      if (!listEl || !state.currentWorkout) return;
+      const q = String(searchTerm || '').trim().toLowerCase();
+      const lib = getAllExercises();
+      const matches = lib.filter(ex => {
+        if (!q) return true;
+        return (ex.name || '').toLowerCase().includes(q)
+          || (ex.focusArea || '').toLowerCase().includes(q)
+          || (ex.splitDay || '').toLowerCase().includes(q)
+          || (ex.category || '').toLowerCase().includes(q);
+      });
+
+      listEl.innerHTML = '';
+      if (matches.length === 0) {
+        listEl.innerHTML = '<p style="margin:0.5rem 0;font-size:0.86rem;color:#94a3b8;text-align:center;">No matching exercises found.</p>';
+        return;
+      }
+
+      matches.slice(0, 40).forEach(ex => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'picker-item';
+        btn.innerHTML = `
+          <div>
+            <p style="margin:0;font-size:0.9rem;font-weight:700;color:#fff;">${ex.name}</p>
+            <p style="margin:0.15rem 0 0;font-size:0.76rem;color:#94a3b8;">${ex.splitDay} · ${ex.focusArea} · ${ex.equipment}</p>
+          </div>
+          <span style="font-size:0.8rem;font-weight:800;color:#34d399;flex-shrink:0;">+ Add</span>
+        `;
+        btn.addEventListener('click', () => {
+          const secKey = ex.category === 'Core'
+            ? 'core'
+            : (ex.category === 'Cardio' && state.currentWorkout.splitDay !== 'Cardio' ? 'cardio' : 'gym');
+          const budget = DURATION_BUDGETS[state.currentWorkout.duration] || DURATION_BUDGETS[45];
+          state.currentWorkout[secKey].push(hydrateExerciseItem(ex, secKey === 'cardio' ? budget.cardioMin : null));
+          saveActiveWorkout();
+          document.getElementById('add-ex-modal').classList.add('hidden');
+          renderWorkoutView();
+          showToast(`Added ${ex.name}`);
+        });
+        listEl.appendChild(btn);
+      });
+    }
+
+    function renderHistoryList() {
+      const nextSplit = getNextRecommendedSplit();
+      document.getElementById('history-next-split').textContent = `${nextSplit} Day`;
+      document.getElementById('next-day-badge').textContent = `Next: ${nextSplit}`;
+
+      const listEl = document.getElementById('history-list');
+      const selectToggleBtn = document.getElementById('btn-toggle-select-mode');
+      const selectBar = document.getElementById('select-action-bar');
+      const deleteBanner = document.getElementById('delete-confirm-banner');
+
+      if (state.pendingDeleteIds.length === 0) {
+        deleteBanner.classList.add('hidden');
+      }
+
+      if (state.history.length === 0) {
+        state.selectMode = false;
+        state.selectedEntryIds = [];
+        selectToggleBtn.classList.add('hidden');
+        selectBar.classList.add('hidden');
+        deleteBanner.classList.add('hidden');
+        listEl.innerHTML = `
+          <div class="history-empty">
+            <p style="margin:0;font-size:1rem;font-weight:700;color:#e2e8f0;">No workouts saved yet</p>
+            <p style="margin:0.45rem 0 0;font-size:0.86rem;color:#94a3b8;">Generate a workout and tap <strong>Save Plan to Calendar</strong> up front, or tap any calendar date above to plan ahead.</p>
+          </div>
+        `;
+        return;
+      }
+
+      selectToggleBtn.classList.remove('hidden');
+      selectToggleBtn.textContent = state.selectMode ? 'Cancel Select' : 'Select Days';
+      selectBar.classList.toggle('hidden', !state.selectMode);
+
+      // Keep only IDs that still exist
+      const validIds = new Set(state.history.map(h => h.id));
+      state.selectedEntryIds = state.selectedEntryIds.filter(id => validIds.has(id));
+      document.getElementById('select-count-label').textContent = `${state.selectedEntryIds.length} selected`;
+
+      const filtered = getFilteredHistoryEntries();
 
       if (filtered.length === 0) {
         listEl.innerHTML = `
           <div class="history-empty">
-            <p style="margin:0;font-size:0.95rem;font-weight:700;color:#e2e8f0;">No matching workouts</p>
-            <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#94a3b8;">Try clearing the date or program filter above.</p>
+            <p style="margin:0;font-size:0.95rem;font-weight:700;color:#e2e8f0;">No workouts on this date/filter</p>
+            <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#94a3b8;">Tap <strong>+ Plan This Day</strong> above to schedule one, or clear the filter.</p>
           </div>
         `;
         return;
@@ -2287,26 +2792,80 @@
 
       listEl.innerHTML = '';
       filtered.forEach(entry => {
+        const isChecked = state.selectedEntryIds.includes(entry.id);
         const card = document.createElement('div');
-        card.className = 'card';
+        card.className = 'card' + (state.selectMode && isChecked ? ' selected-card' : '');
+
+        const completedSets = typeof entry.completedSets === 'number' ? entry.completedSets : (entry.completedCount || 0);
+        const isCompleted = entry.status === 'completed' || (entry.totalCount > 0 && entry.completedCount === entry.totalCount);
+        const isPlanned = entry.status === 'planned' || (entry.completedCount === 0 && completedSets === 0);
+        const statusCls = isCompleted ? 'completed' : (isPlanned ? 'planned' : 'progress');
+        const statusTxt = isCompleted
+          ? `✓ ${entry.completedCount}/${entry.totalCount} Done`
+          : (isPlanned ? 'Planned' : `${entry.completedCount}/${entry.totalCount} In Progress`);
+
         const exSummary = (entry.exercises || []).map(e =>
           `<li class="history-li">
-            <span style="color:${e.completed ? '#6ee7b7' : '#94a3b8'};">${e.completed ? '✓' : '○'} ${e.name}</span>
-            <span style="color:#94a3b8;margin-left:0.5rem;">${e.weight}</span>
+            <span style="color:${e.completed ? '#6ee7b7' : '#cbd5e1'};">${e.completed ? '✓' : '○'} ${e.name}</span>
+            <span style="color:#94a3b8;margin-left:0.5rem;">${e.weight || ''}</span>
           </li>`
         ).join('');
 
+        const selectCheckHtml = state.selectMode
+          ? `<button type="button" class="select-check ${isChecked ? 'checked' : ''}" aria-label="Select workout">✓</button>`
+          : '';
+
+        const actionsHtml = state.selectMode
+          ? ''
+          : `<div class="card-actions">
+              <button type="button" class="btn-edit-entry">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                ${isPlanned ? 'Open &amp; Log Workout' : 'Edit / Log Sets'}
+              </button>
+              <button type="button" class="btn-delete-entry" aria-label="Delete workout">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                Delete
+              </button>
+            </div>`;
+
         card.innerHTML = `
-          <div class="field-row">
-            <div>
-              <span style="font-size:1rem;font-weight:800;color:#fff;">${entry.splitDay} Day</span>
-              <span style="font-size:0.82rem;color:#94a3b8;margin-left:0.35rem;">· ${entry.duration} min · ${entry.equipment}</span>
+          <div style="display:flex;align-items:flex-start;gap:0.7rem;">
+            ${selectCheckHtml}
+            <div style="flex:1;min-width:0;">
+              <div class="field-row">
+                <div>
+                  <span style="font-size:1rem;font-weight:800;color:#fff;">${entry.splitDay} Day</span>
+                  <span style="font-size:0.82rem;color:#94a3b8;margin-left:0.35rem;">· ${entry.duration} min · ${entry.equipment}</span>
+                </div>
+                <span class="status-pill ${statusCls}">${statusTxt}</span>
+              </div>
+              <p style="margin:0.25rem 0 0;font-size:0.78rem;color:#94a3b8;">${entry.dateISO || ''} · ${entry.dateLabel || ''} · ${entry.exerciseType || ''}</p>
+              <ul class="history-ul">${exSummary}</ul>
             </div>
-            <span class="next-badge" style="font-size:0.74rem;padding:0.2rem 0.55rem;">${entry.completedCount}/${entry.totalCount} done</span>
           </div>
-          <p style="margin:0.25rem 0 0;font-size:0.76rem;color:#94a3b8;">${entry.dateISO || ''} · ${entry.dateLabel} · ${entry.exerciseType}</p>
-          <ul class="history-ul">${exSummary}</ul>
+          ${actionsHtml}
         `;
+
+        if (state.selectMode) {
+          card.style.cursor = 'pointer';
+          card.addEventListener('click', () => {
+            if (state.selectedEntryIds.includes(entry.id)) {
+              state.selectedEntryIds = state.selectedEntryIds.filter(id => id !== entry.id);
+            } else {
+              state.selectedEntryIds = [...state.selectedEntryIds, entry.id];
+            }
+            renderHistoryList();
+          });
+        } else {
+          card.querySelector('.btn-edit-entry').addEventListener('click', () => openSavedEntryInTracker(entry));
+          card.querySelector('.btn-delete-entry').addEventListener('click', () => {
+            state.pendingDeleteIds = [entry.id];
+            document.getElementById('delete-confirm-text').textContent = `Delete ${entry.splitDay} Day (${entry.dateISO})?`;
+            deleteBanner.classList.remove('hidden');
+            deleteBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        }
+
         listEl.appendChild(card);
       });
     }
@@ -2667,9 +3226,13 @@
     document.querySelectorAll('.split-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.splitDay = btn.dataset.split;
-        state.focusArea = FOCUS_AREAS_BY_SPLIT[state.splitDay][0];
+        state.focusAreas = [];
         renderBuilder();
       });
+    });
+    document.getElementById('builder-date-input').addEventListener('change', (e) => {
+      state.builderDateISO = e.target.value || toISODate(new Date());
+      renderBuilder();
     });
     document.querySelectorAll('.equip-btn').forEach(btn => {
       btn.addEventListener('click', () => { state.equipment = btn.dataset.equipment; renderBuilder(); });
@@ -2693,63 +3256,47 @@
     document.getElementById('btn-resume-workout').addEventListener('click', () => setActiveTab('workout'));
 
     document.getElementById('btn-generate').addEventListener('click', () => {
-      generateWorkout();
+      generateWorkout(false);
       setActiveTab('workout');
-      showToast(`${state.splitDay} plan ready!`);
+      showToast(`${state.splitDay} plan ready for ${state.currentWorkout.dateISO}!`);
     });
     document.getElementById('btn-regenerate').addEventListener('click', () => {
-      generateWorkout();
+      generateWorkout(true);
       renderWorkoutView();
       showToast('Shuffled a fresh set of matching exercises!');
     });
     document.getElementById('btn-go-builder').addEventListener('click', () => setActiveTab('builder'));
+    document.getElementById('btn-back-calendar').addEventListener('click', () => {
+      state.historySubTab = 'calendar';
+      setActiveTab('history');
+    });
 
     document.getElementById('workout-date-input').addEventListener('change', (e) => {
       if (state.currentWorkout && e.target.value) {
         state.currentWorkout.dateISO = e.target.value;
         saveActiveWorkout();
+        renderWorkoutView();
       }
     });
 
+    document.getElementById('btn-save-upfront').addEventListener('click', () => {
+      const rec = upsertCurrentWorkoutToCalendar(false);
+      if (!rec) return;
+      renderWorkoutView();
+      showToast(`Saved to Calendar (${rec.dateISO})! You can log or edit anytime.`);
+    });
+
     document.getElementById('btn-finish-workout').addEventListener('click', () => {
-      if (!state.currentWorkout) return;
-      const w = state.currentWorkout;
-      const allEx = [...w.gym, ...w.core, ...w.cardio];
-      const completedCount = allEx.filter(e => e.completed).length;
-
-      allEx.forEach(e => {
-        state.lastLogs[e.id] = {
-          setsReps: e.customSetsReps,
-          weight: e.customWeight,
-          date: Date.now()
-        };
-      });
-      safeSetJSON(KEYS.LAST_LOGS, state.lastLogs);
-
-      const chosenISO = document.getElementById('workout-date-input').value || w.dateISO || toISODate(new Date());
-      const now = new Date();
-      const dateLabel = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-
-      state.history.unshift({
-        id: w.id,
-        dateISO: chosenISO,
-        timestamp: Date.now(),
-        dateLabel,
-        splitDay: w.splitDay,
-        equipment: w.equipment,
-        duration: w.duration,
-        exerciseType: w.exerciseType,
-        completedCount,
-        totalCount: allEx.length,
-        exercises: allEx.map(e => ({ name: e.name, completed: e.completed, weight: e.customWeight }))
-      });
-
-      safeSetJSON(KEYS.HISTORY, state.history);
+      const wasEditing = Boolean(state.currentWorkout && state.currentWorkout.savedEntryId);
+      const rec = upsertCurrentWorkoutToCalendar(false);
+      if (!rec) return;
+      const chosenISO = rec.dateISO;
       state.currentWorkout = null;
       saveActiveWorkout();
       const nextSplit = getNextRecommendedSplit();
       state.splitDay = nextSplit;
-      state.focusArea = FOCUS_AREAS_BY_SPLIT[nextSplit][0];
+      state.focusAreas = [];
+      state.builderDateISO = toISODate(new Date());
       state.historySubTab = 'calendar';
       state.selectedDateISO = chosenISO;
       const parts = chosenISO.split('-');
@@ -2758,13 +3305,32 @@
         state.calMonth = Number(parts[1]) - 1;
       }
       setActiveTab('history');
-      showToast(`Saved to ${chosenISO}! Next PPL: ${nextSplit}`);
+      showToast(wasEditing ? `Updated ${chosenISO} on Calendar!` : `Saved to ${chosenISO}! Next PPL: ${nextSplit}`);
+    });
+
+    document.getElementById('btn-save-as-copy').addEventListener('click', () => {
+      const rec = upsertCurrentWorkoutToCalendar(true);
+      if (!rec) return;
+      renderWorkoutView();
+      showToast(`Saved as new entry on ${rec.dateISO}!`);
+    });
+
+    document.getElementById('btn-add-ex-to-workout').addEventListener('click', () => {
+      document.getElementById('add-ex-search').value = '';
+      renderAddExercisePicker('');
+      document.getElementById('add-ex-modal').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-add-ex-modal').addEventListener('click', () => {
+      document.getElementById('add-ex-modal').classList.add('hidden');
+    });
+    document.getElementById('add-ex-search').addEventListener('input', (e) => {
+      renderAddExercisePicker(e.target.value);
     });
 
     document.getElementById('btn-start-next-split').addEventListener('click', () => {
       const nextSplit = getNextRecommendedSplit();
       state.splitDay = nextSplit;
-      state.focusArea = FOCUS_AREAS_BY_SPLIT[nextSplit][0];
+      state.focusAreas = [];
       setActiveTab('builder');
     });
 
@@ -2792,6 +3358,13 @@
       renderCalendarWidget();
       renderHistoryList();
     });
+    document.getElementById('btn-cal-plan-date').addEventListener('click', () => {
+      if (state.selectedDateISO) {
+        state.builderDateISO = state.selectedDateISO;
+      }
+      setActiveTab('builder');
+      showToast(`Building plan for ${state.builderDateISO}`);
+    });
     document.getElementById('history-filter-split').addEventListener('change', (e) => {
       state.historyFilterSplit = e.target.value;
       renderHistoryList();
@@ -2817,18 +3390,53 @@
       renderReportsView();
     });
 
-    document.getElementById('btn-clear-history-ask').addEventListener('click', () => {
-      document.getElementById('clear-confirm-banner').classList.remove('hidden');
+    document.getElementById('btn-toggle-select-mode').addEventListener('click', () => {
+      state.selectMode = !state.selectMode;
+      state.selectedEntryIds = [];
+      state.pendingDeleteIds = [];
+      renderHistoryList();
     });
-    document.getElementById('btn-clear-cancel').addEventListener('click', () => {
-      document.getElementById('clear-confirm-banner').classList.add('hidden');
+    document.getElementById('btn-select-cancel').addEventListener('click', () => {
+      state.selectMode = false;
+      state.selectedEntryIds = [];
+      state.pendingDeleteIds = [];
+      renderHistoryList();
     });
-    document.getElementById('btn-clear-confirm').addEventListener('click', () => {
-      state.history = [];
-      state.selectedDateISO = null;
+    document.getElementById('btn-select-all-visible').addEventListener('click', () => {
+      const visibleIds = getFilteredHistoryEntries().map(h => h.id);
+      const allSelected = visibleIds.length > 0 && visibleIds.every(id => state.selectedEntryIds.includes(id));
+      state.selectedEntryIds = allSelected ? [] : visibleIds;
+      renderHistoryList();
+    });
+    document.getElementById('btn-delete-selected-ask').addEventListener('click', () => {
+      if (state.selectedEntryIds.length === 0) {
+        showToast('Tap at least one workout card to select it.');
+        return;
+      }
+      state.pendingDeleteIds = [...state.selectedEntryIds];
+      const n = state.pendingDeleteIds.length;
+      document.getElementById('delete-confirm-text').textContent = `Delete ${n} selected workout${n > 1 ? 's' : ''}?`;
+      document.getElementById('delete-confirm-banner').classList.remove('hidden');
+    });
+    document.getElementById('btn-delete-cancel').addEventListener('click', () => {
+      state.pendingDeleteIds = [];
+      document.getElementById('delete-confirm-banner').classList.add('hidden');
+    });
+    document.getElementById('btn-delete-confirm').addEventListener('click', () => {
+      if (state.pendingDeleteIds.length === 0) return;
+      const toDelete = new Set(state.pendingDeleteIds);
+      const removedCount = state.history.filter(h => toDelete.has(h.id)).length;
+      state.history = state.history.filter(h => !toDelete.has(h.id));
+      if (state.currentWorkout && toDelete.has(state.currentWorkout.savedEntryId)) {
+        state.currentWorkout.savedEntryId = null;
+        saveActiveWorkout();
+      }
+      state.selectedEntryIds = state.selectedEntryIds.filter(id => !toDelete.has(id));
+      state.pendingDeleteIds = [];
+      if (state.history.length === 0) state.selectMode = false;
       safeSetJSON(KEYS.HISTORY, state.history);
       renderHistoryTab();
-      showToast('Workout history cleared.');
+      showToast(`Deleted ${removedCount} workout${removedCount !== 1 ? 's' : ''}.`);
     });
 
     document.getElementById('btn-export-backup').addEventListener('click', exportBackup);
